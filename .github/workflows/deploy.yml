@@ -1,0 +1,51 @@
+name: OBSCURUM
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: obscurum-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'jakubut01/jackob' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_HIDE_BANNER: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run check:worker
+      - name: Publish only to the existing blue-sun-8dd3 Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::warning::Build verified. Deployment skipped. Configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID."
+            echo "Deployment skipped — missing Cloudflare secrets." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          worker=blue-sun-8dd3
+          test "$(node -p "require('./wrangler.json').name")" = "$worker"
+          cli=./node_modules/.bin/wrangler
+          # Never bootstrap a Worker or synchronize its triggers and domains.
+          "$cli" versions list --name "$worker" --json | jq -e 'type == "array" and length > 0' >/dev/null
+          tag="gh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          "$cli" versions upload --name "$worker" --tag "$tag" --message "$GITHUB_SHA"
+          "$cli" versions deploy --name "$worker" --version-tag "$tag@100%" --yes

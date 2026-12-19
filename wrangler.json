@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "blue-sun-8dd3",
+  "compatibility_date": "2026-01-01",
+  "keep_vars": true,
+  "assets": { "directory": "./dist" }
+}

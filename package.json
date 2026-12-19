@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@google/model-viewer": "^4.4.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build --base=./",
+    "check:worker": "wrangler versions upload --dry-run"
+  },
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  },
+  "name": "obscurum",
+  "private": true
+}
