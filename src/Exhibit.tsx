@@ -1,3 +1,4 @@
+import {Photo} from './Photo'
 import {createElement,useEffect,useRef,useState} from 'react'
 import {works,grade,type Piece} from './config'
 import gsap from 'gsap'
@@ -23,7 +24,7 @@ function Media({piece:p,reduce}:{piece:Piece,reduce:boolean}){
  {ready&&p.model?createElement('model-viewer',{src:p.model,poster:p.image,alt:p.name,'camera-controls':'','disable-zoom':'','touch-action':'pan-y','interaction-prompt':'none'}):
  ready&&n?<input aria-label="Rotate piece" type="range" min={0} max={n-1} value={frame} onChange={e=>show(+e.target.value)} style={{backgroundImage:'url('+frames[frame]+')'}}/>:
  ready&&p.video?<video src={p.video} poster={p.image} loop muted playsInline controls={reduce} autoPlay={!reduce}/>:
- <img style={grade(p.image)} src={p.image} alt={p.name} loading="lazy"/>}
+ <Photo style={grade(p.image)} src={p.image} alt={p.name} loading={ready?"eager":"lazy"}/>}
  </div>
 }
 export function Exhibit({piece:p,index,reduce,light}:{piece:Piece,index:number,reduce:boolean,light:boolean}){

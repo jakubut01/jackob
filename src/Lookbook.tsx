@@ -1,12 +1,13 @@
+import {Photo} from './Photo'
 import {useRef,useState} from 'react'
 import {groups,grade,gallery,details} from './config'
 
-function Frame({id}:{id:number}){
+function Frame({id,active=true}:{id:number,active?:boolean}){
  const [src,,alt]=gallery[id]
  const detail=details[id]
- if(!detail)return <img src={src} style={grade(src)} alt={alt} loading="lazy"/>
+ if(!detail)return <Photo src={src} style={grade(src)} alt={alt} loading={active?"eager":"lazy"}/>
  const [zoom,x,y,description]=detail
- return <span className="macro"><img src={src} alt={description} loading="lazy" style={{...grade(src),transform:'scale('+zoom+')',transformOrigin:x+'% '+y+'%'}}/></span>
+ return <span className="macro"><Photo src={src} alt={description} loading={active?"eager":"lazy"} style={{...grade(src),transform:'scale('+zoom+')',transformOrigin:x+'% '+y+'%'}}/></span>
 }
 
 function Series({name,views,story}:typeof groups[number]){
@@ -25,7 +26,7 @@ function Series({name,views,story}:typeof groups[number]){
  }}>
  <div className="strip" ref={strip} onScroll={e=>{const el=e.currentTarget;set(Math.max(0,Math.min(views.length-1,Math.round(el.scrollLeft/(el.clientWidth||1)))))}}>
  {photos.map((_,i)=><button key={i} tabIndex={i===index?0:-1} aria-label={'Enlarge '+name+' '+(i+1)} onClick={()=>{set(i);modal.current!.showModal()}}>
- <Frame id={views[i]}/><span>＋</span></button>)}
+ <Frame id={views[i]} active={i===index}/><span>＋</span></button>)}
  </div>
  <div className="legend"><h2>{name}</h2><p aria-live="polite">{story}</p>
  <div className="turn"><button aria-label={'Previous '+name} onClick={()=>move(-1)}>←</button>0{index+1} &nbsp; / &nbsp; 0{photos.length}<button aria-label={'Next '+name} onClick={()=>move(1)}>→</button></div></div>

@@ -1,3 +1,4 @@
+import {Photo,mobileAsset} from './Photo'
 import {Sound} from './Sound'
 import {Lookbook} from './Lookbook'
 import {useEffect,useRef,useState} from 'react'
@@ -20,48 +21,100 @@ function Seal(){
  </g>)}</svg>
 }
 function Hero({reduce}:{reduce:boolean}){
- const [paused,pause]=useState(reduce)
  const movie=useRef<HTMLVideoElement>(null)
- useEffect(()=>pause(reduce),[reduce])
+ const toggleFilm=useRef(()=>{})
+ const [playing,setPlaying]=useState(false)
  useEffect(()=>{
-  const el=movie.current
-  if(!el)return
+  const el=movie.current!
+  let stopped=reduce, disposed=false, blobUrl='', direct=false
+  const controller=new AbortController()
+  el.autoplay=!reduce
   el.defaultMuted=true
   el.muted=true
+  el.playsInline=true
   el.defaultPlaybackRate=.48
   el.playbackRate=.48
-  let disposed=false
-  const play=()=>{
-   if(!paused&&!document.hidden)void el.play().catch(error=>{
-    if(!disposed&&error.name!=='AbortError')pause(true)
+  const visible=()=>{
+   const rect=el.getBoundingClientRect()
+   return !document.hidden&&rect.bottom>0&&rect.top<innerHeight
+  }
+  function update(){
+   if(disposed||!el.src)return
+   if(stopped||!visible()){el.pause();return}
+   if(!el.paused)return
+   el.muted=true
+   void el.play().catch(()=>{
+    // Leave autoplay armed for the next gesture, even after NotAllowedError.
+    if(!disposed&&el.paused)setPlaying(false)
    })
   }
-  const update=()=>{
-   const rect=el.getBoundingClientRect()
-   if(paused||document.hidden||rect.bottom<=0||rect.top>=innerHeight)el.pause()
-   else play()
+  function load(src:string){
+   el.src=src
+   el.load()
+   update()
+  }
+  function fallback(){
+   if(!disposed&&!direct){direct=true;load(hero.video)}
+  }
+  // Serve the tiny, silent clip from memory so Safari can seek locally
+  // even when static hosting answers a Range request with the entire MP4.
+  el.addEventListener('error',fallback)
+  fetch(hero.video,{signal:controller.signal}).then(response=>{
+   if(!response.ok)throw Error('Film unavailable')
+   return response.blob()
+  }).then(blob=>{
+   if(!disposed&&!direct)load(blobUrl=URL.createObjectURL(blob))
+  }).catch(fallback)
+  toggleFilm.current=()=>{
+   stopped=!el.paused
+   el.autoplay=!stopped
+   if(!stopped&&(!el.src||el.error)){
+    controller.abort()
+    direct=true
+    load(hero.video)
+   }else update()
+  }
+  function unlock(e:Event){
+   if(stopped||!el.paused||(e.target instanceof Element&&e.target.closest('.play')))return
+   update()
   }
   const observer=new IntersectionObserver(update)
   observer.observe(el)
+  const gestures=['touchend','pointerup','click','keydown']
+  gestures.forEach(event=>window.addEventListener(event,unlock,true))
+  el.addEventListener('canplay',update)
+  window.addEventListener('pageshow',update)
   document.addEventListener('visibilitychange',update)
-  update()
-  return ()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',update)}
- },[paused])
+  return ()=>{
+   disposed=true
+   controller.abort()
+   observer.disconnect()
+   gestures.forEach(event=>window.removeEventListener(event,unlock,true))
+   el.removeEventListener('canplay',update)
+   el.removeEventListener('error',fallback)
+   window.removeEventListener('pageshow',update)
+   document.removeEventListener('visibilitychange',update)
+   el.pause()
+   el.removeAttribute('src')
+   el.load()
+   if(blobUrl)URL.revokeObjectURL(blobUrl)
+  }
+ },[reduce])
  return <section id="home">
  <div className="scenery"><div className="zoom">
- {hero.video?<video ref={movie} autoPlay={!paused} preload="auto" src={hero.video} muted loop playsInline poster={hero.image} aria-label="Stella in motion" onTimeUpdate={e=>{const el=e.currentTarget;if(hero.loopEnd && el.currentTime>hero.loopEnd)el.currentTime=0}}/>:<picture><source media="(max-aspect-ratio: 1/1)" srcSet={hero.mobile}/><img fetchPriority="high" src={hero.image} style={grade(hero.image)} alt="Stella pendant"/></picture>}
+ {hero.video?<video ref={movie} autoPlay={!reduce} preload="auto" onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)} muted loop playsInline poster={matchMedia('(max-width: 800px), (pointer: coarse)').matches?mobileAsset(hero.image):hero.image} aria-label="Stella in motion" onTimeUpdate={e=>{const el=e.currentTarget;if(hero.loopEnd && el.currentTime>hero.loopEnd)el.currentTime=0}}/>:<picture><source media="(max-aspect-ratio: 1/1)" srcSet={hero.mobile}/><Photo fetchPriority="high" src={hero.image} style={grade(hero.image)} alt="Stella pendant"/></picture>}
 
  </div></div>
- <div className="title"><h1><img className="wordmark" src="wordmark.png" alt="OBSCURUM"/></h1><div className="motto">{hero.tagline}</div></div>
+ <div className="title"><h1><Photo className="wordmark" src="wordmark.png" alt="OBSCURUM"/></h1><div className="motto">{hero.tagline}</div></div>
 
  <a className="explore" href="#collection">Explore the collection<svg width="22" height="43" fill="none" stroke="currentColor"><path d="M11 0V41M4 33L11 41L18 33"/></svg></a>
- <div className="pager">{hero.video&&<button className="play" aria-label={paused?"Play film":"Pause film"} onClick={()=>pause(!paused)}>{paused?"▷":"Ⅱ"}</button>}</div>
+ <div className="pager">{hero.video&&<button className="play" aria-label={playing?"Pause film":"Play film"} onClick={()=>toggleFilm.current()}>{playing?"Ⅱ":"▷"}</button>}</div>
  </section>
 }
 function Story(){
  const photo='piece-9.webp'
  return <article id="story">
-  <img src={photo} style={grade(photo)} alt="A tin pendant resting in the palm of a hand"/>
+  <Photo src={photo} style={grade(photo)} alt="A tin pendant resting in the palm of a hand"/>
   <div>
    <small>Our story &nbsp; / &nbsp; Poland</small>
    <h1>Between concrete<br/>and salt.</h1>
@@ -112,7 +165,7 @@ function App(){
  },[reduce,page])
  return <div className={light?'light':''}>
  <header onKeyDown={e=>{if(e.key==='Escape')toggle(false)}}>
- <div className="identity"><a href="#home" className="brand" onClick={()=>toggle(false)}><img className="wordmark" src="wordmark.png" alt="OBSCURUM"/></a></div>
+ <div className="identity"><a href="#home" className="brand" onClick={()=>toggle(false)}><Photo className="wordmark" src="wordmark.png" alt="OBSCURUM"/></a></div>
  <a className="mobileBook" href="#lookbook" aria-current={book?'page':undefined} onClick={e=>{e.stopPropagation();toggle(false)}}>Lookbook</a>
  <nav className={menu?'open':''}>{links.map(id=><a key={id} href={'#'+id} data-lenis-prevent={(id==='lookbook'||id==='story')?'':undefined} aria-current={active===id?'location':undefined} onClick={e=>{if((id==='lookbook'||id==='story'))e.stopPropagation();toggle(false)}}>{id}</a>)}</nav>
  <a className="ig" aria-label="Instagram" href={contact.instagram} target="_blank" rel="noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r=".65"/></svg></a>
@@ -120,8 +173,8 @@ function App(){
  </header>
  <Sound/>
  <main>{book?<Lookbook/>:story?<Story/>:<><Hero reduce={reduce}/><section id="collection">{works.map((p,i)=><Exhibit key={p.name} piece={p} index={i} reduce={reduce} light={light}/>)}</section>
- <section id="about"><img loading="lazy" src={rings} style={grade(rings)} alt="A row of hand-shaped rings on one finger"/><div><small>About Obscurum</small><h2>Tin and stone.<br/>Shaped by the Baltic.</h2><p>We gather our stones from the Baltic Sea.<br/>In our workshop in Poland, we shape the tin by hand.</p></div></section></>}</main>
- <footer id="contact"><Seal/><small>Contact via Instagram</small><a className="handle" href={contact.instagram} target="_blank" rel="noreferrer">{contact.handle} ↗</a><div><img className="wordmark" src="wordmark.png" alt="OBSCURUM"/></div><aside>© {new Date().getFullYear()} Obscurum <a href={'#'+page}>Back to top ↑</a></aside></footer>
+ <section id="about"><Photo loading="lazy" src={rings} style={grade(rings)} alt="A row of hand-shaped rings on one finger"/><div><small>About Obscurum</small><h2>Tin and stone.<br/>Shaped by the Baltic.</h2><p>We gather our stones from the Baltic Sea.<br/>In our workshop in Poland, we shape the tin by hand.</p></div></section></>}</main>
+ <footer id="contact"><Seal/><small>Contact via Instagram</small><a className="handle" href={contact.instagram} target="_blank" rel="noreferrer">{contact.handle} ↗</a><div><Photo className="wordmark" src="wordmark.png" alt="OBSCURUM"/></div><aside>© {new Date().getFullYear()} Obscurum <a href={'#'+page}>Back to top ↑</a></aside></footer>
  </div>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
