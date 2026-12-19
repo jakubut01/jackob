@@ -233,3 +233,24 @@ dialog figcaption p{font-size:clamp(16px,2.4svh,22px)}
 .legend p{max-width:36ch;line-height:1.45}
 @media(max-width:800px){.legend p{margin:12px auto}}
 @media(max-height:500px){dialog figure>img{height:56svh}dialog figure .macro{width:56svh}}
+@media(min-width:801px){
+ header nav{width:92%;grid-template-columns:6em 10em auto 10em 6em;justify-content:center}
+ header nav a[href="#contact"]{position:absolute;right:38px;top:0}
+ header .ig,.identity{position:relative;z-index:1}
+}
+@media(min-width:801px) and (max-width:980px){
+ header nav{grid-template-columns:5em 9em auto 9em 5em;gap:12px}
+ header nav a[href="#contact"]{right:30px}
+ .identity{--mark:112px}
+}
+#story{display:grid;grid-template-columns:42% 1fr;gap:6vw;align-items:center;min-height:100svh;padding:clamp(110px,10vw,190px) 8vw 9vw}
+#story img{width:100%;aspect-ratio:4/5;object-fit:cover;mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent)}
+#story h1{font-size:clamp(32px,3.8vw,92px);line-height:1.13;margin:24px 0 32px}
+#story p{font-size:clamp(20px,1.55vw,30px);max-width:44ch;margin:0 0 1em;color:#d4cec6}
+#story a{display:inline-block;margin-top:12px;padding:8px 0;border-bottom:1px solid #ffffff60}
+@media(max-width:800px){
+ #story{display:flex;flex-direction:column;align-items:stretch;padding:75px 8vw 90px}
+ #story img{aspect-ratio:1.6;object-position:50% 52%}
+ #story h1{font-size:7.7vw;margin:16px 0 24px}
+ header nav.open{max-height:calc(100dvh - 66px);overflow:auto}
+}

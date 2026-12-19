@@ -70,13 +70,13 @@ export function Sound(){
  useEffect(()=>{
   if(!window.AudioContext)return
   const ctx=new AudioContext(), master=createSea(ctx)
-  let timer=0, wanted=true
+  let timer=0, wanted=true, manual=false
   try {wanted=sessionStorage.getItem('obscurum-muted')!=='yes'} catch {}
   function sync(){set(wanted&&ctx.state==='running')}
   function apply(){
    clearTimeout(timer)
    master.gain.cancelScheduledValues(ctx.currentTime)
-   master.gain.setTargetAtTime(wanted ? .0035 : 0,ctx.currentTime,wanted?1.2:.075)
+   master.gain.setTargetAtTime(wanted ? (manual ? .085 : .038) : 0,ctx.currentTime,wanted ? .55 : .075)
    if(wanted)void ctx.resume().catch(sync)
    else timer=window.setTimeout(()=>void ctx.suspend(),570)
    sync()
@@ -89,18 +89,19 @@ export function Sound(){
   ctx.onstatechange=sync
   enable.current=value=>{
    wanted=value
+   manual=value
    try {sessionStorage.setItem('obscurum-muted',value?'no':'yes')} catch {}
    apply()
   }
-  const events=['pointerdown','pointerup','keydown','touchend']
-  events.forEach(event=>window.addEventListener(event,unlock))
+  const events=['pointerdown','pointerup','keydown','touchend','click']
+  events.forEach(event=>window.addEventListener(event,unlock,true))
   apply()
   return ()=>{
    clearTimeout(timer)
-   events.forEach(event=>window.removeEventListener(event,unlock))
+   events.forEach(event=>window.removeEventListener(event,unlock,true))
    ctx.onstatechange=null
    void ctx.close()
   }
  },[])
- return <button className="sound" aria-pressed={on} onClick={()=>enable.current(!on)}><span>{[5,11,17,8,14,6,10].map((h,i)=><i key={i} style={{height:h,animationDelay:i*-.17+'s'}}/>)}</span>Sound {on?'on':'off'}</button>
+ return <button className="sound" aria-pressed={on} onClick={()=>enable.current(!on)}><span>{[5,11,17,8,14,6,10].map((h,i)=><i key={i} style={{height:h,animationDelay:i*-.17+'s'}}/>)}</span>{on?'Sound on':'Enable sound'}</button>
 }

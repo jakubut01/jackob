@@ -32,10 +32,12 @@ export function Exhibit({piece:p,index,reduce,light}:{piece:Piece,index:number,r
   if(reduce)return
   const el=ref.current!, k=p.intensity*(light?.45:1)
   const ctx=gsap.context(()=>{
+   gsap.fromTo('.tilt',{scale:1},{scale:1.095,duration:5.5,ease:'sine.out',
+    scrollTrigger:{trigger:el,start:'top 55%',end:'bottom 45%',toggleActions:'restart reset restart reset'}})
    const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}})
    const angle=p.animation==='turn'?7:p.animation==='rise'?-3:1
-   tl.fromTo('.object',{yPercent:(p.animation==='rise'?24:10)*k,rotationY:-angle*k,rotationZ:-angle*k*.55,scale:1-.14*k},
-    {yPercent:-10*k,rotationY:angle*k,rotationZ:angle*k*.55,scale:1+(p.animation==='focus'?.38:.16)*k,duration:1},0)
+   tl.fromTo('.object',{yPercent:(p.animation==='rise'?24:10)*k,rotationY:-angle*k,rotationZ:-angle*k*.55,scale:1-.05*k},
+    {yPercent:-10*k,rotationY:angle*k,rotationZ:angle*k*.55,scale:1+.04*k,duration:1},0)
     .fromTo('.back',{yPercent:-6},{yPercent:6,duration:1},0)
     .fromTo('.label',{opacity:0,y:45},{opacity:1,y:0,duration:.22},.12)
     .to('.label',{opacity:0,y:-30,duration:.18},.72)
@@ -47,7 +49,7 @@ export function Exhibit({piece:p,index,reduce,light}:{piece:Piece,index:number,r
  },[reduce,light])
  return <article ref={ref} className="piece" onPointerMove={e=>{
   if(light||reduce||e.pointerType!=='mouse')return
-  gsap.to(ref.current!.querySelector('.tilt'),{rotationY:(e.clientX/innerWidth-.5)*8,rotationX:(.5-e.clientY/innerHeight)*6,duration:1,overwrite:true})
+  gsap.to(ref.current!.querySelector('.tilt'),{rotationY:(e.clientX/innerWidth-.5)*8,rotationX:(.5-e.clientY/innerHeight)*6,duration:1,overwrite:'auto'})
  }}>
  <div className="stage">
  <div className="back" style={p.background?{backgroundImage:'url('+p.background+')'}:{}}/>
