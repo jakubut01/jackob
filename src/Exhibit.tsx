@@ -1,3 +1,4 @@
+import {Sold} from './Sold'
 import {Photo} from './Photo'
 import {createElement,useEffect,useRef,useState} from 'react'
 import {works,grade,type Piece} from './config'
@@ -55,6 +56,6 @@ export function Exhibit({piece:p,index,reduce,light}:{piece:Piece,index:number,r
  <div className="stage">
  <div className="back" style={p.background?{backgroundImage:'url('+p.background+')'}:{}}/>
  <div className="object"><div className="tilt"><div className="float"><Media piece={p} reduce={reduce}/></div></div></div>
- <div className="label"><small>0{index+1} &nbsp; / &nbsp; 0{works.length}</small><h2>{p.name}</h2><p>{p.description}</p></div>
+ <div className="label"><small>0{index+1} &nbsp; / &nbsp; 0{works.length}<Sold name={p.name}/></small><h2>{p.name}</h2><p>{p.description}</p></div>
  </div></article>
 }

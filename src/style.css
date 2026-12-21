@@ -254,3 +254,7 @@ dialog figcaption p{font-size:clamp(16px,2.4svh,22px)}
  #story h1{font-size:7.7vw;margin:16px 0 24px}
  header nav.open{max-height:calc(100dvh - 66px);overflow:auto}
 }
+
+.sold{display:inline-block;color:#ff5656;font:500 11px/1.3 Arial,sans-serif;letter-spacing:.14em;text-transform:lowercase}
+.label .sold,figcaption .sold{margin-left:12px}
+.legend .sold{display:block;margin-top:8px}

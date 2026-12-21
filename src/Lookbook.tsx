@@ -1,3 +1,4 @@
+import {Sold} from './Sold'
 import {Photo} from './Photo'
 import {useRef,useState} from 'react'
 import {groups,grade,gallery,details} from './config'
@@ -28,12 +29,12 @@ function Series({name,views,story}:typeof groups[number]){
  {photos.map((_,i)=><button key={i} tabIndex={i===index?0:-1} aria-label={'Enlarge '+name+' '+(i+1)} onClick={()=>{set(i);modal.current!.showModal()}}>
  <Frame id={views[i]} active={i===index}/><span>＋</span></button>)}
  </div>
- <div className="legend"><h2>{name}</h2><p aria-live="polite">{story}</p>
+ <div className="legend"><h2>{name}</h2><Sold name={name}/><p aria-live="polite">{story}</p>
  <div className="turn"><button aria-label={'Previous '+name} onClick={()=>move(-1)}>←</button>0{index+1} &nbsp; / &nbsp; 0{photos.length}<button aria-label={'Next '+name} onClick={()=>move(1)}>→</button></div></div>
  <dialog aria-label={name} ref={modal} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const d=start.current-e.changedTouches[0].clientX;if(Math.abs(d)>55)move(Math.sign(d))}}>
  <button className="close" aria-label="Close" onClick={()=>modal.current!.close()}>×</button>
  <button aria-label="Previous" onClick={()=>move(-1)}>←</button>
- <figure><Frame id={views[index]}/><figcaption aria-live="polite">{name}<p>{story}</p></figcaption></figure>
+ <figure><Frame id={views[index]}/><figcaption aria-live="polite">{name}<Sold name={name}/><p>{story}</p></figcaption></figure>
  <button aria-label="Next" onClick={()=>move(1)}>→</button>
  </dialog></article>
 }

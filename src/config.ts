@@ -29,9 +29,9 @@ export const gallery:[string,string,string,number,number][]=[
  ["piece-2.webp","Umbra","The reverse, seen at an angle.",0.96,0.37],
  ["piece-12.webp","Umbra","A narrow opening in a sculpted rim.",1,0.45],
  ["piece-1.webp","Favilla","A final view of the textured back.",1.07,0.38],
- ["piece-23.webp","Nox","A black Baltic stone with a pale vein and a crescent of pointed tin.",1.24,.24],
- ["piece-24.webp","Nox","Light grazing the reverse of the black stone.",1.28,.28],
- ["piece-25.webp","Nox","The dark pendant against a brushed metal disc.",1.23,.29],
+ ["piece-23.webp","Nox","A black Baltic stone with a pale vein and a crescent of pointed tin.",1.16,.36],
+ ["piece-24.webp","Nox","Light grazing the reverse of the black stone.",1.18,.36],
+ ["piece-25.webp","Nox","The dark pendant against a brushed metal disc.",1.15,.36],
  ["piece-26.webp","Cinis","A small pendant with a warm centre crossed by a slender ridge of tin.",.89,.41],
  ["piece-27.webp","Cinis","Fine marks on the tin back of the pendant.",.87,.31],
  ["piece-28.webp","Votum","An irregular hand-shaped tin ring seen from above.",1.03,.22],
@@ -45,11 +45,11 @@ export function grade(path:string){
   'piece-23.webp':'49% 57%', 'piece-24.webp':'50% 70%', 'piece-25.webp':'50% 56%',
   'piece-26.webp':'48% 47%', 'piece-27.webp':'50% 43%', 'piece-28.webp':'49% 57%', 'piece-29.webp':'48% 58%'
  }
- const contrast=entry?.[1]==='Nox' ? .91 : 1.05
- return {objectPosition:focus[path],filter:'saturate('+saturation+') brightness('+exposure+') contrast('+contrast+') sepia(.06)'}
+ return {objectPosition:focus[path],filter:'saturate('+saturation+') brightness('+exposure+') contrast(1.05) sepia(.06)'}
 }
 export const works:Piece[]=[
  {name:'Nox',description:'A black Baltic stone necklace edged with hand-shaped tin.',image:'piece-25.webp',background:'',animation:'focus',intensity:.55,scale:.95,x:0,y:0},
+ {name:'Favilla',description:'A tiny portrait glows like an ember beneath a loop of tin.',image:'piece-4.webp',background:'',animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Collare Divinum',description:'A tiny devotional image in a rippled tin frame.',image:'piece-10.webp',background:'',model:'',video:'',frames:[],animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Stella',description:'Five tin tips trace the edges of a pale pink star.',image:'piece-19.webp',background:'',animation:'rise',intensity:.65,scale:.9,x:0,y:0},
  {name:'Signum',description:'The contour of this tin band changes with every turn.',image:'piece-22.webp',background:'',animation:'focus',intensity:.65,scale:.88,x:0,y:0}
