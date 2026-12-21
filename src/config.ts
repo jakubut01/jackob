@@ -35,7 +35,10 @@ export const gallery:[string,string,string,number,number][]=[
  ["piece-26.webp","Cinis","A small pendant with a warm centre crossed by a slender ridge of tin.",.89,.41],
  ["piece-27.webp","Cinis","Fine marks on the tin back of the pendant.",.87,.31],
  ["piece-28.webp","Votum","An irregular hand-shaped tin ring seen from above.",1.03,.22],
- ["piece-29.webp","Votum","The low, uneven profile of the band among dark lichen.",.98,.17]
+ ["piece-29.webp","Votum","The low, uneven profile of the band among dark lichen.",.98,.17],
+ ["piece-30.webp","Vigilia","A chain and a small devotional figure framed by pointed folds of tin.",.99,.53],
+ ["piece-31.webp","Vigilia","A close view of the figure against a deep green background.",1.07,.57],
+ ["piece-32.webp","Vigilia","The hand-shaped tin back of the pendant and its hanging loop.",.82,.28]
 ]
 // Exposure and saturation are tuned for each photograph.
 export function grade(path:string){
@@ -43,11 +46,13 @@ export function grade(path:string){
  const exposure=entry?.[3]??1.04, saturation=entry?.[4]??.36
  const focus:Record<string,string>={
   'piece-23.webp':'49% 57%', 'piece-24.webp':'50% 70%', 'piece-25.webp':'50% 56%',
-  'piece-26.webp':'48% 47%', 'piece-27.webp':'50% 43%', 'piece-28.webp':'49% 57%', 'piece-29.webp':'48% 58%'
+  'piece-26.webp':'48% 47%', 'piece-27.webp':'50% 43%', 'piece-28.webp':'49% 57%', 'piece-29.webp':'48% 58%',
+  'piece-30.webp':'50% 56%', 'piece-31.webp':'54% 65%', 'piece-32.webp':'50% 61%'
  }
  return {objectPosition:focus[path],filter:'saturate('+saturation+') brightness('+exposure+') contrast(1.05) sepia(.06)'}
 }
 export const works:Piece[]=[
+ {name:'Vigilia',description:'A tiny figure keeps watch behind a crown of tin thorns.',image:'piece-30.webp',background:'',animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Collare Divinum',description:'A tiny devotional image in a rippled tin frame.',image:'piece-10.webp',background:'',model:'',video:'',frames:[],animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Stella',description:'Five tin tips trace the edges of a pale pink star.',image:'piece-19.webp',background:'',animation:'rise',intensity:.65,scale:.9,x:0,y:0},
  {name:'Signum',description:'The contour of this tin band changes with every turn.',image:'piece-22.webp',background:'',animation:'focus',intensity:.65,scale:.88,x:0,y:0}
@@ -59,6 +64,7 @@ export const works:Piece[]=[
 ]
 // Each group lists positions in gallery (counting from zero).
 export const groups=[
+ {name:'Vigilia',views:[29,30,31],story:'Every night she lit a candle for the boats still out at sea. Years after her window was bricked up, the fishermen still steered by its light.'},
  {name:'Nox',views:[24,22,23],story:'The night the lighthouse went dark, she found a black stone on the shore. Three times it flashed in her palm. Far out at sea, three lights answered.'},
  {name:'Cinis',views:[25,26],story:'At dawn he sifted the ashes of the house. A single ember caught on his sleeve. All winter, it kept a room warm that was no longer there.'},
  {name:'Votum',views:[27,28],story:'They spoke their vows through the wall between two flats. When the building came down, a ring lay in the plaster at the height of her lips.'},
