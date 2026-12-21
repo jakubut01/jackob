@@ -54,7 +54,7 @@ export function grade(path:string){
 export const works:Piece[]=[
  {name:'Collare Divinum',description:'A tiny devotional image in a rippled tin frame.',image:'piece-10.webp',background:'',model:'',video:'',frames:[],animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Stella',description:'Five tin tips trace the edges of a pale pink star.',image:'piece-19.webp',background:'',animation:'rise',intensity:.65,scale:.9,x:0,y:0},
- {name:'Vigilia',description:'A tiny figure keeps watch behind a crown of tin thorns.',image:'piece-30.webp',background:'',animation:'turn',intensity:.55,scale:1,x:0,y:0},
+ {name:'Vigilia',description:'The sickness had already begun to take its toll.',image:'piece-30.webp',background:'',animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Signum',description:'The contour of this tin band changes with every turn.',image:'piece-22.webp',background:'',animation:'focus',intensity:.65,scale:.88,x:0,y:0}
 ,
  {name:'Cor',description:'A warm portrait held by four folds of tin.',image:'piece-13.webp',background:'',animation:'turn',intensity:.65,scale:.98,x:0,y:0},
@@ -64,7 +64,7 @@ export const works:Piece[]=[
 ]
 // Each group lists positions in gallery (counting from zero).
 export const groups=[
- {name:'Vigilia',views:[29,30,31],story:'Every night she lit a candle for the boats still out at sea. Years after her window was bricked up, the fishermen still steered by its light.'},
+ {name:'Vigilia',views:[29,30,31],story:'The sickness had already begun to take its toll. Each night she lit a candle for every soul the village had lost. By Sunday, the chapel was too bright to sleep beside.'},
  {name:'Nox',views:[24,22,23],story:'The night the lighthouse went dark, she found a black stone on the shore. Three times it flashed in her palm. Far out at sea, three lights answered.'},
  {name:'Cinis',views:[25,26],story:'At dawn he sifted the ashes of the house. A single ember caught on his sleeve. All winter, it kept a room warm that was no longer there.'},
  {name:'Votum',views:[27,28],story:'They spoke their vows through the wall between two flats. When the building came down, a ring lay in the plaster at the height of her lips.'},
