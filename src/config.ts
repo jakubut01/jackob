@@ -52,9 +52,9 @@ export function grade(path:string){
  return {objectPosition:focus[path],filter:'saturate('+saturation+') brightness('+exposure+') contrast(1.05) sepia(.06)'}
 }
 export const works:Piece[]=[
- {name:'Vigilia',description:'A tiny figure keeps watch behind a crown of tin thorns.',image:'piece-30.webp',background:'',animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Collare Divinum',description:'A tiny devotional image in a rippled tin frame.',image:'piece-10.webp',background:'',model:'',video:'',frames:[],animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Stella',description:'Five tin tips trace the edges of a pale pink star.',image:'piece-19.webp',background:'',animation:'rise',intensity:.65,scale:.9,x:0,y:0},
+ {name:'Vigilia',description:'A tiny figure keeps watch behind a crown of tin thorns.',image:'piece-30.webp',background:'',animation:'turn',intensity:.55,scale:1,x:0,y:0},
  {name:'Signum',description:'The contour of this tin band changes with every turn.',image:'piece-22.webp',background:'',animation:'focus',intensity:.65,scale:.88,x:0,y:0}
 ,
  {name:'Cor',description:'A warm portrait held by four folds of tin.',image:'piece-13.webp',background:'',animation:'turn',intensity:.65,scale:.98,x:0,y:0},
